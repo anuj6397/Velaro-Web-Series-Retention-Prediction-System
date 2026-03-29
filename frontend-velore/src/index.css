@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --color-velora-bg: #020617;
+  --color-velora-panel: #0f172a;
+  --color-velora-panel-soft: #111c32;
+  --color-velora-border: rgba(148, 163, 184, 0.14);
+  --color-velora-accent: #38bdf8;
+  --color-velora-accent-strong: #0ea5e9;
+  --font-display: "Trebuchet MS", "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+html {
+  background: #020617;
+  color: white;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.13), transparent 20%),
+    radial-gradient(circle at 85% 10%, rgba(244, 114, 182, 0.08), transparent 20%),
+    radial-gradient(circle at 50% 100%, rgba(15, 23, 42, 0.85), transparent 35%),
+    linear-gradient(180deg, #020617 0%, #071120 44%, #020617 100%);
+  font-family: var(--font-display);
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 84px 84px;
+  mask-image: radial-gradient(circle at center, black, transparent 85%);
+}
+
+a,
+button,
+input,
+textarea {
+  transition: all 180ms ease;
+}
+
+input,
+textarea {
+  color: white;
+  caret-color: white;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(148, 163, 184, 0.8);
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+  -webkit-text-fill-color: white;
+  caret-color: white;
+  -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.92) inset;
+  box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.92) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.56));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 24px 80px rgba(2, 6, 23, 0.34);
+  backdrop-filter: blur(22px);
+}
+
+.glass-panel-soft {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.52);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(18px);
+}
+
+.glow-ring {
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.16),
+    0 18px 42px rgba(14, 165, 233, 0.18);
+}
+
+.section-shell {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 2rem;
+  backdrop-filter: blur(18px);
+}
+
+.depth-stage {
+  perspective: 1600px;
+  transform-style: preserve-3d;
+}
+
+.tilt-panel {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.tilt-panel::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(244, 114, 182, 0.18), rgba(255, 255, 255, 0.06));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.tilt-float {
+  transform: translateZ(28px);
+}
+
+.neon-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(56px);
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+.holo-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.holo-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -28%;
+  width: 24%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: holo-sweep 2.8s linear infinite;
+}
+
+@keyframes holo-sweep {
+  from {
+    left: -28%;
+  }
+  to {
+    left: 110%;
+  }
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.3);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(100, 116, 139, 0.55);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.55);
+}
